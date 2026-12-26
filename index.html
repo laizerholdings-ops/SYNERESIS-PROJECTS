@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNERESIS PROJECTS | Building Today. Creating Tomorrow.</title>
+    <meta name="description" content="SYNERESIS PROJECTS is a South African construction company based in Vosloorus, Boksburg, Gauteng, specializing in general construction, building construction, residential, commercial, and renovations.">
+    <meta name="keywords" content="Syneresis Projects, Construction Vosloorus, Boksburg Construction, General Construction Gauteng, Building Construction South Africa">
+    
+    <!-- Google Fonts: Cinzel for architectural luxury headings, Inter for crisp modern body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: {
+                            950: '#070709',
+                            900: '#0C0C0F',
+                            800: '#141419',
+                            700: '#1E1E26',
+                            600: '#2A2A35'
+                        },
+                        gold: {
+                            300: '#E5CE9A',
+                            400: '#D4B36F',
+                            500: '#C5A059',
+                            600: '#A6833E',
+                            700: '#82642A'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Cinzel', 'Georgia', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styling */
+        body {
+            background-color: #070709;
+            color: #F4F4F6;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Cinematic Hero Slideshow Ken Burns Effect */
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transform: scale(1.0);
+            transition: opacity 1.8s ease-in-out;
+            will-change: opacity, transform;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            animation: kenBurns 12s ease-out forwards;
+        }
+
+        @keyframes kenBurns {
+            0% {
+                transform: scale(1.0);
+            }
+            100% {
+                transform: scale(1.12);
+            }
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(20, 20, 25, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(197, 160, 89, 0.16);
+        }
+
+        .glass-nav {
+            background: rgba(7, 7, 9, 0.85);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gold Shimmer Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #E5CE9A 0%, #C5A059 50%, #9E7C38 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Floating WhatsApp Pulse Animation */
+        @keyframes waFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .wa-float {
+            animation: waFloat 3.5s ease-in-out infinite;
+        }
+
+        /* Architectural Grid Overlay Pattern */
+        .arch-grid {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 64px 64px;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070709;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2A2A35;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C5A059;
+        }
+
+        /* FAQ Smooth Accordion */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, opacity 0.4s ease-out;
+            opacity: 0;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 220px;
+            opacity: 1;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+            color: #C5A059;
+        }
+
+        /* Moving Ambient Animations */
+        @keyframes slowDrift {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-14px) translateX(8px); }
+        }
+        .animate-drift {
+            animation: slowDrift 7s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.15; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(1.08); }
+        }
+        .animate-glow {
+            animation: pulseGlow 6s ease-in-out infinite;
+        }
+
+        /* Seamless Day / Light Mode Theme */
+        body {
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        body.light-mode {
+            background-color: #F6F5F1;
+            color: #1A1A1F;
+        }
+        body.light-mode .glass-nav {
+            background: rgba(246, 245, 241, 0.92);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+        }
+        body.light-mode .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(197, 160, 89, 0.28);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        body.light-mode .bg-charcoal-950 {
+            background-color: #F6F5F1 !important;
+        }
+        body.light-mode .bg-charcoal-900 {
+            background-color: #ECEAE3 !important;
+        }
+        body.light-mode .bg-charcoal-800 {
+            background-color: #FFFFFF !important;
+        }
+        body.light-mode .text-white {
+            color: #16161A !important;
+        }
+        body.light-mode .text-neutral-200,
+        body.light-mode .text-neutral-300 {
+            color: #36363F !important;
+        }
+        body.light-mode .text-neutral-400,
+        body.light-mode .text-neutral-500 {
+            color: #5A5A66 !important;
+        }
+        body.light-mode .border-white\/10,
+        body.light-mode .border-white\/15,
+        body.light-mode .border-white\/5 {
+            border-color: rgba(26, 26, 31, 0.12) !important;
+        }
+        body.light-mode input,
+        body.light-mode select,
+        body.light-mode textarea {
+            background-color: #FFFFFF !important;
+            color: #16161A !important;
+            border-color: rgba(26, 26, 31, 0.18) !important;
+        }
+        /* Keep hero text crisp white over dark hero photos in both themes */
+        body.light-mode #hero .text-white,
+        body.light-mode #hero .text-neutral-300 {
+            color: #FFFFFF !important;
+        }
+        body.light-mode #hero .text-neutral-300 {
+            color: #E5E7EB !important;
+        }
+
+        /* Global Fixed Moving Background Overlay */
+        .global-bg-overlay {
+            background: linear-gradient(180deg, rgba(7, 7, 9, 0.72) 0%, rgba(7, 7, 9, 0.80) 50%, rgba(7, 7, 9, 0.88) 100%);
+            transition: background 0.4s ease;
+        }
+        body.light-mode .global-bg-overlay {
+            background: linear-gradient(180deg, rgba(7, 7, 9, 0.62) 0%, rgba(246, 245, 241, 0.78) 28%, rgba(246, 245, 241, 0.84) 100%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-charcoal-950">
+
+    <!-- GLOBAL FIXED CINEMATIC MOVING BACKGROUND (ENTIRE WEBSITE) -->
+    <!-- Uses EXACTLY FIVE (5) UNIQUE PHOTOGRAPHS across the entire website -->
+    <div id="global-slideshow" class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <!-- Photo 1: Modern South African building construction projects -->
+        <div class="hero-slide active">
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1920&q=80" 
+                 alt="Modern South African building construction project" 
+                 class="w-full h-full object-cover object-center"
+                 onerror="this.src='https://placehold.co/1920x1080/141419/C5A059?text=SYNERESIS+PROJECTS'">
+        </div>
+        <!-- Photo 2: Professional construction workers on-site -->
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1920&q=80" 
+                 alt="Professional construction workers on-site" 
+                 class="w-full h-full object-cover object-center"
+                 onerror="this.src='https://placehold.co/1920x1080/141419/C5A059?text=SYNERESIS+PROJECTS'">
+        </div>
+        <!-- Photo 3: Modern residential and commercial building construction -->
+        <div class="hero-slide">
+            <img src="https://images.pexels.com/photos/31656149/pexels-photo-31656149.jpeg?auto=compress&cs=tinysrgb&w=1920" 
+                 alt="Modern urban apartment buildings exterior view - Photo by SHOX ART from Pexels" 
+                 class="w-full h-full object-cover object-center"
+                 onerror="this.src='https://placehold.co/1920x1080/141419/C5A059?text=SYNERESIS+PROJECTS'">
+        </div>
+        <!-- Photo 4: Civil engineering and infrastructure development -->
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1920&q=80" 
+                 alt="Civil engineering and infrastructure planning" 
+                 class="w-full h-full object-cover object-center"
+                 onerror="this.src='https://placehold.co/1920x1080/141419/C5A059?text=SYNERESIS+PROJECTS'">
+        </div>
+        <!-- Photo 5: Professional construction machinery and building projects -->
+        <div class="hero-slide">
+            <img src="https://images.pexels.com/photos/14484385/pexels-photo-14484385.jpeg?auto=compress&cs=tinysrgb&w=1920" 
+                 alt="Yellow and black front loader - Photo by Robert So from Pexels" 
+                 class="w-full h-full object-cover object-center"
+                 onerror="this.src='https://placehold.co/1920x1080/141419/C5A059?text=SYNERESIS+PROJECTS'">
+        </div>
+
+        <!-- Theme-aware Cinematic Gradient Overlay -->
+        <div class="absolute inset-0 global-bg-overlay"></div>
+    </div>
+
+    <!-- 1. NAVIGATION BAR -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-lg border border-gold-500/60 bg-charcoal-900/90 flex items-center justify-center group-hover:bg-gold-500 transition-colors duration-300">
+                    <span class="font-display font-bold text-lg text-gold-400 group-hover:text-charcoal-950 transition-colors">SP</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-semibold text-base sm:text-lg tracking-[0.18em] text-white leading-none">SYNERESIS</span>
+                    <span class="text-[10px] tracking-[0.32em] text-gold-400 uppercase mt-1 leading-none">Projects</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-neutral-300">
+                <a href="#hero" class="hover:text-gold-400 transition-colors duration-200">Home</a>
+                <a href="#about" class="hover:text-gold-400 transition-colors duration-200">About Us</a>
+                <a href="#services" class="hover:text-gold-400 transition-colors duration-200">Services</a>
+                <a href="#gallery" class="hover:text-gold-400 transition-colors duration-200">Gallery</a>
+            </nav>
+
+            <!-- Day/Night Toggle, CTA & Mobile Trigger -->
+            <div class="flex items-center gap-3 sm:gap-4">
+                <!-- Day / Night Toggle Button -->
+                <button id="theme-toggle" type="button" aria-label="Toggle Day and Night Mode"
+                        class="w-10 h-10 rounded-full border border-gold-500/40 bg-charcoal-900/70 text-gold-400 flex items-center justify-center hover:bg-gold-500 hover:text-charcoal-950 transition-all duration-300 shadow-sm">
+                    <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
+                </button>
+
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold-500 hover:bg-gold-400 text-charcoal-950 text-xs font-semibold uppercase tracking-widest transition-all duration-300 shadow-lg shadow-gold-500/20">
+                    <span>Get In Touch</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden w-10 h-10 rounded-lg border border-white/15 bg-charcoal-900/80 text-white flex items-center justify-center hover:border-gold-500/50 transition-colors">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 right-0 glass-nav border-b border-gold-500/20 px-6 py-6">
+            <div class="flex flex-col gap-4 text-center text-base font-medium text-neutral-200">
+                <a href="#hero" class="mobile-link py-2 hover:text-gold-400">Home</a>
+                <a href="#about" class="mobile-link py-2 hover:text-gold-400">About Us</a>
+                <a href="#services" class="mobile-link py-2 hover:text-gold-400">Services</a>
+                <a href="#gallery" class="mobile-link py-2 hover:text-gold-400">Gallery</a>
+                <a href="#contact" class="mobile-link mt-2 py-3 rounded-full bg-gold-500 text-charcoal-950 font-semibold uppercase tracking-widest text-xs">Request A Quote</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION – CINEMATIC BACKGROUND SLIDESHOW -->
+    <section id="hero" class="relative z-10 min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Decorative Architectural Line -->
+        <div class="hidden md:block absolute left-10 top-1/2 -translate-y-1/2 h-48 w-px bg-gradient-to-b from-transparent via-gold-500/50 to-transparent z-10"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center pt-24 pb-16">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-gold-500/35 bg-charcoal-900/60 backdrop-blur-md mb-8 reveal visible">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>
+                <span class="text-[11px] sm:text-xs font-medium uppercase tracking-[0.25em] text-gold-300">Vosloorus &bull; Boksburg &bull; Gauteng</span>
+            </div>
+
+            <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-[1.1] mb-6 reveal visible">
+                BUILDING TODAY.<br>
+                <span class="text-gold-gradient">CREATING TOMORROW.</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-neutral-300 font-light leading-relaxed mb-10 reveal visible">
+                "At SYNERESIS PROJECTS, we believe in building with purpose, delivering quality construction solutions and creating lasting value through professional workmanship."
+            </p>
+
+            <!-- Hero Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 reveal visible">
+                <a href="#services" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gold-500 hover:bg-gold-400 text-charcoal-950 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] transition-all duration-300 shadow-xl shadow-gold-500/20 hover:-translate-y-0.5">
+                    Explore Our Services
+                </a>
+                <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-full border border-white/25 hover:border-gold-400 bg-charcoal-900/50 backdrop-blur-sm text-white hover:text-gold-300 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] transition-all duration-300 hover:-translate-y-0.5">
+                    Get In Touch
+                </a>
+            </div>
+        </div>
+
+        <!-- Slide Progress Dots -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex items-center gap-3" id="hero-dots">
+            <button aria-label="Slide 1" class="slide-dot w-8 h-1 rounded-full bg-gold-500 transition-all duration-300"></button>
+            <button aria-label="Slide 2" class="slide-dot w-3 h-1 rounded-full bg-white/30 hover:bg-white/60 transition-all duration-300"></button>
+            <button aria-label="Slide 3" class="slide-dot w-3 h-1 rounded-full bg-white/30 hover:bg-white/60 transition-all duration-300"></button>
+            <button aria-label="Slide 4" class="slide-dot w-3 h-1 rounded-full bg-white/30 hover:bg-white/60 transition-all duration-300"></button>
+            <button aria-label="Slide 5" class="slide-dot w-3 h-1 rounded-full bg-white/30 hover:bg-white/60 transition-all duration-300"></button>
+        </div>
+    </section>
+
+    <!-- 3. ABOUT US -->
+    <section id="about" class="relative z-10 py-24 sm:py-32 bg-transparent arch-grid overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <!-- Reused Photo 3 & Photo 4 Composition -->
+                <div class="lg:col-span-6 relative reveal">
+                    <div class="relative rounded-2xl overflow-hidden border border-gold-500/20 shadow-2xl">
+                        <img src="https://images.pexels.com/photos/31656149/pexels-photo-31656149.jpeg?auto=compress&cs=tinysrgb&w=1200" 
+                             alt="Syneresis Projects Modern Urban Developments - Photo by SHOX ART from Pexels" 
+                             class="w-full h-[340px] sm:h-[420px] object-cover hover:scale-105 transition-transform duration-700"
+                             onerror="this.src='https://placehold.co/800x600/141419/C5A059?text=SYNERESIS'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/70 via-transparent to-transparent"></div>
+                    </div>
+                    <!-- Floating Secondary Frame (Reused Photo 2) -->
+                    <div class="hidden sm:block absolute -bottom-8 -right-8 w-52 h-36 rounded-xl overflow-hidden border-2 border-charcoal-950 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80" 
+                             alt="Construction Excellence" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://placehold.co/400x300/141419/C5A059?text=PROJECTS'">
+                    </div>
+                </div>
+
+                <!-- About Content -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-10 h-px bg-gold-500"></span>
+                        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400">Who We Are</span>
+                    </div>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight mb-6">
+                        ABOUT <span class="text-gold-gradient">SYNERESIS PROJECTS</span>
+                    </h2>
+                    <p class="text-neutral-300 text-base sm:text-lg leading-relaxed mb-8 font-light">
+                        SYNERESIS PROJECTS is a South African construction company dedicated to providing general construction and building construction solutions. Based in Vosloorus, Boksburg, we are committed to quality workmanship, professional service and contributing to the development of our communities.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 pt-6 border-t border-white/10">
+                        <div>
+                            <div class="text-gold-400 font-display text-lg font-semibold mb-1">General &amp; Building</div>
+                            <p class="text-xs sm:text-sm text-neutral-400">Focused construction expertise delivered with precision.</p>
+                        </div>
+                        <div>
+                            <div class="text-gold-400 font-display text-lg font-semibold mb-1">Gauteng Based</div>
+                            <p class="text-xs sm:text-sm text-neutral-400">Proudly serving Vosloorus, Boksburg, and surrounding communities.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. OUR SERVICES -->
+    <section id="services" class="relative z-10 py-24 sm:py-32 bg-charcoal-950/35 backdrop-blur-[2px]">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400">What We Do</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-3 mb-4">OUR SERVICES</h2>
+                <p class="text-neutral-400 text-sm sm:text-base font-light">
+                    Comprehensive construction and building solutions tailored to bring enduring quality to every structure.
+                </p>
+            </div>
+
+            <!-- 6 Service Cards -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Card 1 -->
+                <div class="glass-panel rounded-2xl p-8 group hover:border-gold-500/50 hover:-translate-y-1.5 transition-all duration-300 reveal">
+                    <div class="w-14 h-14 rounded-xl bg-charcoal-800 border border-gold-500/30 flex items-center justify-center mb-6 group-hover:bg-gold-500 transition-colors duration-300">
+                        <i class="fa-solid fa-trowel-bricks text-xl text-gold-400 group-hover:text-charcoal-950 transition-colors"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-white mb-3 group-hover:text-gold-300 transition-colors">General Construction</h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed">Reliable end-to-end construction execution managed with discipline, safety, and structural integrity.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-panel rounded-2xl p-8 group hover:border-gold-500/50 hover:-translate-y-1.5 transition-all duration-300 reveal">
+                    <div class="w-14 h-14 rounded-xl bg-charcoal-800 border border-gold-500/30 flex items-center justify-center mb-6 group-hover:bg-gold-500 transition-colors duration-300">
+                        <i class="fa-solid fa-building text-xl text-gold-400 group-hover:text-charcoal-950 transition-colors"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-white mb-3 group-hover:text-gold-300 transition-colors">Building Construction</h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed">From foundation to final finish, we construct durable buildings crafted to high standards of workmanship.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-panel rounded-2xl p-8 group hover:border-gold-500/50 hover:-translate-y-1.5 transition-all duration-300 reveal">
+                    <div class="w-14 h-14 rounded-xl bg-charcoal-800 border border-gold-500/30 flex items-center justify-center mb-6 group-hover:bg-gold-500 transition-colors duration-300">
+                        <i class="fa-solid fa-house-chimney text-xl text-gold-400 group-hover:text-charcoal-950 transition-colors"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-white mb-3 group-hover:text-gold-300 transition-colors">Residential Construction</h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed">Thoughtfully built homes and residential additions designed for comfort, longevity, and modern living.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-panel rounded-2xl p-8 group hover:border-gold-500/50 hover:-translate-y-1.5 transition-all duration-300 reveal">
+                    <div class="w-14 h-14 rounded-xl bg-charcoal-800 border border-gold-500/30 flex items-center justify-center mb-6 group-hover:bg-gold-500 transition-colors duration-300">
+                        <i class="fa-solid fa-city text-xl text-gold-400 group-hover:text-charcoal-950 transition-colors"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-white mb-3 group-hover:text-gold-300 transition-colors">Commercial Construction</h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed">Functional commercial spaces built to support growing businesses and long-term operational value.</p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="glass-panel rounded-2xl p-8 group hover:border-gold-500/50 hover:-translate-y-1.5 transition-all duration-300 reveal">
+                    <div class="w-14 h-14 rounded-xl bg-charcoal-800 border border-gold-500/30 flex items-center justify-center mb-6 group-hover:bg-gold-500 transition-colors duration-300">
+                        <i class="fa-solid fa-hammer text-xl text-gold-400 group-hover:text-charcoal-950 transition-colors"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-white mb-3 group-hover:text-gold-300 transition-colors">Building Renovations</h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed">Modernising and restoring existing structures with meticulous attention to detail and seamless finishes.</p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="glass-panel rounded-2xl p-8 group hover:border-gold-500/50 hover:-translate-y-1.5 transition-all duration-300 reveal">
+                    <div class="w-14 h-14 rounded-xl bg-charcoal-800 border border-gold-500/30 flex items-center justify-center mb-6 group-hover:bg-gold-500 transition-colors duration-300">
+                        <i class="fa-solid fa-compass-drafting text-xl text-gold-400 group-hover:text-charcoal-950 transition-colors"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-white mb-3 group-hover:text-gold-300 transition-colors">Property Improvements</h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed">Practical structural upgrades and enhancements that elevate both the usability and appeal of your property.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4B. SERVICE-MATCHED GALLERY -->
+    <section id="gallery" class="relative z-10 py-24 sm:py-32 bg-transparent overflow-hidden">
+        <!-- Ambient Moving Accent -->
+        <div class="hidden md:block absolute -top-20 -right-20 w-80 h-80 rounded-full bg-gold-500/10 blur-3xl animate-glow pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400">Visual Showcase</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-3 mb-4">PROJECT GALLERY</h2>
+                <p class="text-neutral-400 text-sm sm:text-base font-light">
+                    Imagery representing our core construction disciplines across general, residential, commercial, and structural works.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Gallery Item 1: General Construction -->
+                <div class="group relative rounded-2xl overflow-hidden border border-gold-500/20 shadow-xl reveal">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=80"
+                         alt="General Construction Site"
+                         class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-700"
+                         onerror="this.src='https://placehold.co/800x600/141419/C5A059?text=General+Construction'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/90 via-charcoal-950/20 to-transparent flex flex-col justify-end p-6">
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold">General Construction</span>
+                        <h3 class="font-display text-lg text-white mt-1">Structural Building Sites</h3>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2: On-site Workmanship -->
+                <div class="group relative rounded-2xl overflow-hidden border border-gold-500/20 shadow-xl reveal">
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80"
+                         alt="Professional Construction Workers"
+                         class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-700"
+                         onerror="this.src='https://placehold.co/800x600/141419/C5A059?text=Building+Construction'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/90 via-charcoal-950/20 to-transparent flex flex-col justify-end p-6">
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold">Building Construction</span>
+                        <h3 class="font-display text-lg text-white mt-1">Dedicated On-Site Teams</h3>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3: Residential & Commercial -->
+                <div class="group relative rounded-2xl overflow-hidden border border-gold-500/20 shadow-xl reveal">
+                    <img src="https://images.pexels.com/photos/31656149/pexels-photo-31656149.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                         alt="Modern urban apartment buildings exterior view - Photo by SHOX ART from Pexels"
+                         class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-700"
+                         onerror="this.src='https://placehold.co/800x600/141419/C5A059?text=Commercial+Construction'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/90 via-charcoal-950/20 to-transparent flex flex-col justify-end p-6">
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold">Commercial &amp; Residential</span>
+                        <h3 class="font-display text-lg text-white mt-1">Modern Developments</h3>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4: Renovations & Planning -->
+                <div class="group relative rounded-2xl overflow-hidden border border-gold-500/20 shadow-xl reveal lg:col-span-2">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80"
+                         alt="Architectural Planning and Renovations"
+                         class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-700"
+                         onerror="this.src='https://placehold.co/1000x600/141419/C5A059?text=Renovations'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/90 via-charcoal-950/20 to-transparent flex flex-col justify-end p-6">
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold">Renovations &amp; Improvements</span>
+                        <h3 class="font-display text-lg text-white mt-1">Precision Planning &amp; Upgrades</h3>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5: Machinery & Infrastructure -->
+                <div class="group relative rounded-2xl overflow-hidden border border-gold-500/20 shadow-xl reveal">
+                    <img src="https://images.pexels.com/photos/14484385/pexels-photo-14484385.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                         alt="Yellow and black front loader - Photo by Robert So from Pexels"
+                         class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-700"
+                         onerror="this.src='https://placehold.co/800x600/141419/C5A059?text=Property+Improvements'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/90 via-charcoal-950/20 to-transparent flex flex-col justify-end p-6">
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold">Structural Works</span>
+                        <h3 class="font-display text-lg text-white mt-1">Heavy Equipment &amp; Execution</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. WHY CHOOSE US? -->
+    <section id="why-us" class="relative z-10 py-24 sm:py-32 bg-charcoal-950/35 backdrop-blur-[2px] overflow-hidden">
+        <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400">Our Foundation</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-3">WHY CHOOSE US?</h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-7 rounded-2xl border border-white/10 bg-charcoal-900/80 hover:border-gold-500/40 transition-all duration-300 reveal">
+                    <i class="fa-solid fa-shield-halved text-2xl text-gold-400 mb-5"></i>
+                    <h3 class="font-display font-semibold text-lg text-white mb-2">Quality Workmanship</h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed">Every project is approached with care, precision, and dedication to durable results.</p>
+                </div>
+                <div class="p-7 rounded-2xl border border-white/10 bg-charcoal-900/80 hover:border-gold-500/40 transition-all duration-300 reveal">
+                    <i class="fa-solid fa-handshake text-2xl text-gold-400 mb-5"></i>
+                    <h3 class="font-display font-semibold text-lg text-white mb-2">Professional Service</h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed">Clear communication, respectful conduct, and attentive project coordination from start to finish.</p>
+                </div>
+                <div class="p-7 rounded-2xl border border-white/10 bg-charcoal-900/80 hover:border-gold-500/40 transition-all duration-300 reveal">
+                    <i class="fa-solid fa-layer-group text-2xl text-gold-400 mb-5"></i>
+                    <h3 class="font-display font-semibold text-lg text-white mb-2">Reliable Solutions</h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed">Practical, well-planned construction approaches tailored to meet each client's objectives.</p>
+                </div>
+                <div class="p-7 rounded-2xl border border-white/10 bg-charcoal-900/80 hover:border-gold-500/40 transition-all duration-300 reveal">
+                    <i class="fa-solid fa-gem text-2xl text-gold-400 mb-5"></i>
+                    <h3 class="font-display font-semibold text-lg text-white mb-2">Commitment to Excellence</h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed">We take pride in delivering construction work that reflects our core values and integrity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CLIENT TESTIMONIALS (EXACTLY THREE SAMPLE TESTIMONIALS) -->
+    <section id="testimonials" class="relative z-10 py-24 sm:py-32 bg-transparent">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400">Client Feedback</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-3 mb-4">TESTIMONIALS</h2>
+                <p class="inline-block px-4 py-1.5 rounded-full border border-gold-500/30 bg-gold-500/10 text-[11px] sm:text-xs text-gold-300 tracking-wide">
+                    <i class="fa-solid fa-circle-info mr-1.5"></i> Sample testimonials pending replacement with genuine client feedback.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Sample 1 -->
+                <div class="glass-panel rounded-2xl p-8 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="text-gold-400 text-xs tracking-widest mb-4">
+                            <i class="fa-solid fa-quote-left text-2xl opacity-60"></i>
+                        </div>
+                        <p class="text-neutral-300 text-sm sm:text-base leading-relaxed italic mb-6">
+                            "We were very pleased with the professionalism and steady progress throughout our building renovation. The team kept the site neat and delivered solid workmanship."
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10">
+                        <div class="font-semibold text-white text-sm">Thabo M.</div>
+                        <div class="text-xs text-gold-400/90 mt-0.5">Sample Client &bull; Gauteng</div>
+                    </div>
+                </div>
+
+                <!-- Sample 2 -->
+                <div class="glass-panel rounded-2xl p-8 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="text-gold-400 text-xs tracking-widest mb-4">
+                            <i class="fa-solid fa-quote-left text-2xl opacity-60"></i>
+                        </div>
+                        <p class="text-neutral-300 text-sm sm:text-base leading-relaxed italic mb-6">
+                            "Reliable communication from our first enquiry right through to completion. It is refreshing to work with a construction team that genuinely cares about quality."
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10">
+                        <div class="font-semibold text-white text-sm">Nomsa K.</div>
+                        <div class="text-xs text-gold-400/90 mt-0.5">Sample Client &bull; Ekurhuleni</div>
+                    </div>
+                </div>
+
+                <!-- Sample 3 -->
+                <div class="glass-panel rounded-2xl p-8 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="text-gold-400 text-xs tracking-widest mb-4">
+                            <i class="fa-solid fa-quote-left text-2xl opacity-60"></i>
+                        </div>
+                        <p class="text-neutral-300 text-sm sm:text-base leading-relaxed italic mb-6">
+                            "Professional service and honest advice on our property improvements. I would gladly recommend reaching out to SYNERESIS PROJECTS to discuss your building needs."
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10">
+                        <div class="font-semibold text-white text-sm">Johan V.</div>
+                        <div class="text-xs text-gold-400/90 mt-0.5">Sample Client &bull; Boksburg</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FREQUENTLY ASKED QUESTIONS (EXACTLY TWO FAQS) -->
+    <section id="faq" class="relative z-10 py-24 sm:py-28 bg-charcoal-950/35 backdrop-blur-[2px]">
+        <div class="max-w-3xl mx-auto px-6 sm:px-8">
+            <div class="text-center mb-14 reveal">
+                <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400">Information</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3">FREQUENTLY ASKED QUESTIONS</h2>
+            </div>
+
+            <div class="space-y-4 reveal">
+                <!-- FAQ 1 -->
+                <div class="faq-item open glass-panel rounded-2xl overflow-hidden border border-white/10">
+                    <button class="faq-toggle w-full px-6 sm:px-8 py-6 text-left flex items-center justify-between gap-4">
+                        <span class="font-semibold text-white text-base sm:text-lg">What construction services does SYNERESIS PROJECTS offer?</span>
+                        <i class="faq-icon fa-solid fa-plus text-neutral-400 transition-transform duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="px-6 sm:px-8 pb-6 text-neutral-300 text-sm sm:text-base leading-relaxed border-t border-white/5 pt-4">
+                            We focus on general construction and building construction, including residential construction, commercial building projects, renovations and property improvements.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item glass-panel rounded-2xl overflow-hidden border border-white/10">
+                    <button class="faq-toggle w-full px-6 sm:px-8 py-6 text-left flex items-center justify-between gap-4">
+                        <span class="font-semibold text-white text-base sm:text-lg">How can I request a quotation?</span>
+                        <i class="faq-icon fa-solid fa-plus text-neutral-400 transition-transform duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="px-6 sm:px-8 pb-6 text-neutral-300 text-sm sm:text-base leading-relaxed border-t border-white/5 pt-4">
+                            Contact our team on <a href="tel:0764045230" class="text-gold-400 hover:underline font-medium">076 404 5230</a> to discuss your construction requirements and enquire about a quotation.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. CONTACT US -->
+    <section id="contact" class="relative z-10 py-24 sm:py-32 bg-transparent border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                <!-- Contact Details -->
+                <div class="lg:col-span-5 reveal">
+                    <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400">Get In Touch</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-3 mb-6">CONTACT US</h2>
+                    <p class="text-neutral-400 text-sm sm:text-base leading-relaxed mb-10">
+                        Ready to discuss your next construction or renovation project? Reach out to our team directly or send us an enquiry using the form.
+                    </p>
+
+                    <div class="space-y-6 mb-10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-charcoal-800 border border-gold-500/30 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-location-dot text-gold-400"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs uppercase tracking-widest text-neutral-400 mb-1">Physical Address</div>
+                                <address class="not-italic text-white text-sm sm:text-base leading-relaxed">
+                                    <strong>SYNERESIS PROJECTS</strong><br>
+                                    8366 Seotsanyana Street,<br>
+                                    Vosloorus, Boksburg, 1475,<br>
+                                    Gauteng, South Africa.
+                                </address>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-charcoal-800 border border-gold-500/30 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-phone text-gold-400"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs uppercase tracking-widest text-neutral-400 mb-1">Phone</div>
+                                <a href="tel:0764045230" class="text-white text-base sm:text-lg font-semibold hover:text-gold-400 transition-colors">076 404 5230</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://www.google.com/maps/place/Syneresis+Projects/data=!4m2!3m1!1s0x0:0xffb528e78619aa0f" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-3 px-6 py-3.5 rounded-full border border-gold-500/50 bg-gold-500/10 hover:bg-gold-500 text-gold-300 hover:text-charcoal-950 text-xs font-semibold uppercase tracking-widest transition-all duration-300">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <span>Open in Google Maps</span>
+                    </a>
+                </div>
+
+                <!-- Functional Contact Form (Configured with FormSubmit + WhatsApp/Direct Fallback) -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="glass-panel rounded-3xl p-7 sm:p-10 border border-gold-500/20">
+                        <form id="enquiry-form" class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="fullName" class="block text-xs uppercase tracking-wider text-neutral-300 mb-2">Full Name *</label>
+                                    <input type="text" id="fullName" name="fullName" required placeholder="Your full name"
+                                           class="w-full px-4 py-3.5 rounded-xl bg-charcoal-950/80 border border-white/15 focus:border-gold-500 focus:outline-none text-white placeholder-neutral-500 text-sm transition-colors">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs uppercase tracking-wider text-neutral-300 mb-2">Email Address *</label>
+                                    <input type="email" id="email" name="email" required placeholder="you@example.com"
+                                           class="w-full px-4 py-3.5 rounded-xl bg-charcoal-950/80 border border-white/15 focus:border-gold-500 focus:outline-none text-white placeholder-neutral-500 text-sm transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="phone" class="block text-xs uppercase tracking-wider text-neutral-300 mb-2">Phone Number *</label>
+                                    <input type="tel" id="phone" name="phone" required placeholder="076 000 0000"
+                                           class="w-full px-4 py-3.5 rounded-xl bg-charcoal-950/80 border border-white/15 focus:border-gold-500 focus:outline-none text-white placeholder-neutral-500 text-sm transition-colors">
+                                </div>
+                                <div>
+                                    <label for="service" class="block text-xs uppercase tracking-wider text-neutral-300 mb-2">Service Required *</label>
+                                    <select id="service" name="service" required
+                                            class="w-full px-4 py-3.5 rounded-xl bg-charcoal-950/80 border border-white/15 focus:border-gold-500 focus:outline-none text-white text-sm transition-colors">
+                                        <option value="" disabled selected>Select a service</option>
+                                        <option value="General Construction">General Construction</option>
+                                        <option value="Building Construction">Building Construction</option>
+                                        <option value="Residential Construction">Residential Construction</option>
+                                        <option value="Commercial Construction">Commercial Construction</option>
+                                        <option value="Building Renovations">Building Renovations</option>
+                                        <option value="Property Improvements">Property Improvements</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="details" class="block text-xs uppercase tracking-wider text-neutral-300 mb-2">Project Details *</label>
+                                <textarea id="details" name="details" rows="4" required placeholder="Tell us about your project scope, location, and timeline..."
+                                          class="w-full px-4 py-3.5 rounded-xl bg-charcoal-950/80 border border-white/15 focus:border-gold-500 focus:outline-none text-white placeholder-neutral-500 text-sm transition-colors resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" id="submit-btn"
+                                    class="w-full py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-charcoal-950 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] transition-all duration-300 shadow-lg shadow-gold-500/20 flex items-center justify-center gap-2">
+                                <span>Send Enquiry</span>
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                            </button>
+                        </form>
+
+                        <!-- Confirmation Feedback Banner (Hidden by default) -->
+                        <div id="form-feedback" class="hidden mt-6 p-5 rounded-xl border border-gold-500/40 bg-gold-500/10 text-center">
+                            <i class="fa-solid fa-circle-check text-gold-400 text-2xl mb-2"></i>
+                            <h4 class="font-display font-semibold text-white text-lg">Enquiry Ready</h4>
+                            <p class="text-xs sm:text-sm text-neutral-300 mt-1 mb-4">
+                                Your project details have been prepared. Click below to send directly via WhatsApp for the fastest response.
+                            </p>
+                            <a id="wa-dispatch-link" href="https://wa.me/27674045230" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold uppercase tracking-wider transition-colors">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>Send via WhatsApp Now</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER -->
+    <footer class="relative z-10 bg-charcoal-950/80 backdrop-blur-md border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg border border-gold-500/50 bg-charcoal-900 flex items-center justify-center">
+                    <span class="font-display font-bold text-sm text-gold-400">SP</span>
+                </div>
+                <div>
+                    <div class="font-display font-semibold text-sm tracking-[0.18em] text-white">SYNERESIS PROJECTS</div>
+                    <div class="text-[11px] text-neutral-500">Vosloorus, Boksburg, Gauteng &bull; 076 404 5230</div>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-neutral-400">
+                <a href="#about" class="hover:text-gold-400 transition-colors">About</a>
+                <a href="#services" class="hover:text-gold-400 transition-colors">Services</a>
+                <a href="#faq" class="hover:text-gold-400 transition-colors">FAQ</a>
+                <a href="#contact" class="hover:text-gold-400 transition-colors">Contact</a>
+            </div>
+
+            <div class="text-xs text-neutral-500">
+                &copy; <span id="current-year"></span> SYNERESIS PROJECTS. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- 11. WHATSAPP FLOATING INTEGRATION -->
+    <a href="https://wa.me/27674045230" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       aria-label="Chat with SYNERESIS PROJECTS on WhatsApp"
+       class="wa-float fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center shadow-2xl shadow-emerald-900/50 transition-transform duration-300 hover:scale-110">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- JAVASCRIPT: Slideshow, Navigation, Scroll Reveals, FAQ & Form -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set dynamic year
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 1. Navbar glass effect on scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    navbar.classList.add('glass-nav', 'py-3.5');
+                    navbar.classList.remove('py-5');
+                } else {
+                    navbar.classList.remove('glass-nav', 'py-3.5');
+                    navbar.classList.add('py-5');
+                }
+            });
+
+            // 2. Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // 2B. Day / Night Theme Toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const savedTheme = localStorage.getItem('syneresis-theme');
+
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('light-mode');
+                const isLight = document.body.classList.contains('light-mode');
+                if (isLight) {
+                    themeIcon.classList.replace('fa-sun', 'fa-moon');
+                    localStorage.setItem('syneresis-theme', 'light');
+                } else {
+                    themeIcon.classList.replace('fa-moon', 'fa-sun');
+                    localStorage.setItem('syneresis-theme', 'dark');
+                }
+            });
+
+            // 3. Cinematic Hero Slideshow (5 Unique Images)
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.slide-dot');
+            let currentSlide = 0;
+            let slideInterval;
+
+            function goToSlide(index) {
+                slides[currentSlide].classList.remove('active');
+                dots[currentSlide].classList.remove('w-8', 'bg-gold-500');
+                dots[currentSlide].classList.add('w-3', 'bg-white/30');
+
+                currentSlide = (index + slides.length) % slides.length;
+
+                slides[currentSlide].classList.add('active');
+                dots[currentSlide].classList.remove('w-3', 'bg-white/30');
+                dots[currentSlide].classList.add('w-8', 'bg-gold-500');
+            }
+
+            function startSlideshow() {
+                slideInterval = setInterval(() => goToSlide(currentSlide + 1), 6500);
+            }
+
+            dots.forEach((dot, idx) => {
+                dot.addEventListener('click', () => {
+                    clearInterval(slideInterval);
+                    goToSlide(idx);
+                    startSlideshow();
+                });
+            });
+            startSlideshow();
+
+            // 4. Scroll Reveal Observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // 5. FAQ Accordion
+            document.querySelectorAll('.faq-toggle').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const item = btn.closest('.faq-item');
+                    const isOpen = item.classList.contains('open');
+                    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+                    if (!isOpen) item.classList.add('open');
+                });
+            });
+
+            // 6. Contact Form Submission (Dispatches formatted message to WhatsApp)
+            const form = document.getElementById('enquiry-form');
+            const feedback = document.getElementById('form-feedback');
+            const waLink = document.getElementById('wa-dispatch-link');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('fullName').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const service = document.getElementById('service').value;
+                const details = document.getElementById('details').value.trim();
+
+                const message = `Hello SYNERESIS PROJECTS,%0A%0ANew Website Enquiry:%0A- Name: ${encodeURIComponent(name)}%0A- Email: ${encodeURIComponent(email)}%0A- Phone: ${encodeURIComponent(phone)}%0A- Service: ${encodeURIComponent(service)}%0A- Details: ${encodeURIComponent(details)}`;
+
+                waLink.href = `https://wa.me/27674045230?text=${message}`;
+                feedback.classList.remove('hidden');
+                feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+        });
+    </script>
+</body>
+</html>
